@@ -1,0 +1,135 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-color: #080b11;
+    --card-bg: #101524;
+    --neon-blue: #00d2ff;
+    --neon-glow: #00d2ff88;
+    --text-color: #ffffff;
+    --muted-text: #8fa0c4;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Form Container */
+.contact-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                0 0 15px rgba(0, 210, 255, 0.1);
+}
+
+.contact-container h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--text-color);
+    text-shadow: 0 0 10px var(--neon-glow);
+}
+
+/* Floating Input Groups */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    outline: none;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group textarea {
+    resize: none;
+}
+
+/* Floating Labels */
+.input-group label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted-text);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-group textarea ~ label {
+    top: 25px;
+}
+
+/* Focus and Valid States */
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 8px var(--neon-glow), inset 0 0 4px var(--neon-glow);
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+    top: -12px;
+    left: 8px;
+    font-size: 0.85rem;
+    color: var(--neon-blue);
+    background: var(--card-bg);
+    padding: 0 6px;
+    text-shadow: 0 0 5px var(--neon-glow);
+}
+
+/* Neon Button */
+.neon-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 4px var(--neon-glow);
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.neon-btn:hover {
+    background: var(--neon-blue);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-blue);
+    text-shadow: none;
+}
+
+.neon-btn:active {
+    transform: scale(0.98);
+}
